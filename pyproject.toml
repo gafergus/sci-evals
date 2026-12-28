@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sci-evals"
+version = "0.1.0"
+description = "12-Step Scientific Experimental Evaluation Engine for LLM and stochastic systems (pre-registered targets, sealed hold-outs, McNemar paired tests, zero-model replay, safeguard ablation, pass^k, and SHA-256 audit trails)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Glen Ferguson", email = "glen@ferguson76.com" }]
+dependencies = [
+  "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/gafergus/sci-evals"
+Repository = "https://github.com/gafergus/sci-evals"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sci-evals = "sci_evals.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sci_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
